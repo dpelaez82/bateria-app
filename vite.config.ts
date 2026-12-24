@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Batería desde cero',
-        short_name: 'Batería',
+        name: 'BaterIA',
+        short_name: 'BaterIA',
         description: 'Aprende batería desde cero con método, metrónomo y backing tracks.',
         lang: 'es',
         theme_color: '#0f1115',

@@ -1,4 +1,4 @@
-# Batería desde cero
+# BaterIA
 
 PWA instalable para aprender batería (electrónica o acústica) desde cero, con método por niveles,
 metrónomo con entrenador de tempo y backing tracks generados en el propio móvil.
