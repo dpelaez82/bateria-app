@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { TechniquePage } from './pages/TechniquePage';
 import { HomePage } from './pages/HomePage';
 import { JamPage } from './pages/JamPage';
 import { LessonPage } from './pages/LessonPage';
@@ -35,6 +36,7 @@ export default function App() {
   let page;
   if (route.startsWith('leccion-')) page = <LessonPage key={route} id={route.slice('leccion-'.length)} />;
   else if (route === 'ruta') page = <PathPage />;
+  else if (route === 'tecnica') page = <TechniquePage />;
   else if (route === 'metronomo') page = <MetronomePage />;
   else if (route === 'jam') page = <JamPage />;
   else if (route.startsWith('cancion-')) page = <SongPage key={route} id={route.slice('cancion-'.length)} />;
@@ -48,7 +50,7 @@ export default function App() {
       <main>{page}</main>
       <nav className="tabbar">
         {TABS.map((t) => (
-          <a key={t.href} href={`#${t.href}`} className={active === t.href ? 'active' : ''}>
+          <a key={t.href} href={`#${t.href}`} className={active === t.href || (route === 'tecnica' && t.href === 'ruta') ? 'active' : ''}>
             <span aria-hidden>{t.icon}</span>
             {t.label}
           </a>

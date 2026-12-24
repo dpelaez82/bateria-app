@@ -29,6 +29,12 @@ export function HomePage() {
         <span className="btn">Ir a la lección →</span>
       </a>
 
+      <a className="card" href="#tecnica">
+        <strong>🪑 Postura y técnica</strong>
+        <br />
+        <span className="small muted">Dibujos para colocar bien el cuerpo, las baquetas, los pedales y la batería.</span>
+      </a>
+
       <div className="card">
         <h3>Tu sesión de práctica (20–30 min)</h3>
         <ol className="plan">

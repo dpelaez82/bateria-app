@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
+import { LessonFigure } from '../components/figures';
 import { LESSONS, lessonById } from '../data/lessons';
 import { setCompleted, useProgress } from '../store/progress';
 import { ExercisePlayer } from './ExercisePlayer';
@@ -23,7 +24,12 @@ export function LessonPage({ id }: { id: string }) {
 
       <details className="card theory" open={!done}>
         <summary>Teoría y técnica</summary>
-        {lesson.body.map((p, i) => <p key={i}>{p}</p>)}
+        {lesson.body.map((p, i) => (
+          <Fragment key={i}>
+            <p>{p}</p>
+            {lesson.figures?.[i]?.map((f) => <LessonFigure key={f} id={f} />)}
+          </Fragment>
+        ))}
         <h4>Consejos</h4>
         <ul>{lesson.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>
       </details>
