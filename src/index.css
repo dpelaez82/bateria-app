@@ -168,3 +168,16 @@ input[type='range'] { accent-color: var(--accent); }
 .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.5rem 0 0.45rem; color: var(--muted); font-size: 0.7rem; }
 .tabbar a span { font-size: 1.25rem; }
 .tabbar a.active { color: var(--accent); }
+
+/* Canciones de YouTube */
+.text { flex: 1; min-width: 0; font: inherit; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.7rem; }
+.btn:disabled, .seg button:disabled { opacity: 0.5; cursor: default; }
+.notice { background: var(--panel2); border-left: 4px solid var(--accent2); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.9rem; }
+.video { aspect-ratio: 16 / 9; min-height: 200px; width: 100%; background: #000; border-radius: 12px; overflow: hidden; }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.song-title { font-size: 1.25rem; overflow-wrap: anywhere; }
+.song-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.song-list a { display: flex; align-items: center; gap: 0.8rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.5rem; color: var(--text); }
+.song-list img { width: 6.5rem; aspect-ratio: 16 / 9; object-fit: cover; flex: none; border-radius: 8px; background: var(--panel2); }
+.song-list span { min-width: 0; overflow-wrap: anywhere; font-size: 0.92rem; }
+@media (max-width: 400px) { .tabbar a { font-size: 0.62rem; } }

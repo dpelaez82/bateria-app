@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { getSongs, mergeSongs } from './songs';
 
 export interface ExerciseProgress {
   bestBpm: number;
@@ -83,13 +84,14 @@ export function resetProgress() {
 }
 
 export function exportProgress() {
-  return JSON.stringify(state, null, 2);
+  return JSON.stringify({ ...state, songs: getSongs() }, null, 2);
 }
 
 export function importProgress(json: string) {
-  const p = JSON.parse(json) as Progress;
-  if (!p || typeof p !== 'object' || !Array.isArray(p.sessions)) throw new Error('Archivo no válido');
+  const { songs, ...p } = JSON.parse(json) as Progress & { songs?: unknown };
+  if (!Array.isArray(p.sessions)) throw new Error('Archivo no válido');
   set({ ...empty, ...p });
+  mergeSongs(songs); // las copias antiguas no traen canciones
 }
 
 export function minutesByDay(p: Progress) {
