@@ -63,13 +63,13 @@ export function ProgressPage() {
 
       <div className="card">
         <h3>Copia de seguridad</h3>
-        <p className="small muted">Tu progreso se guarda solo en este móvil. Descárgalo para no perderlo o pasarlo a otro dispositivo.</p>
+        <p className="small muted">Tu progreso y tu lista de canciones se guardan solo en este móvil. Descárgalos para no perderlos o pasarlos a otro dispositivo.</p>
         <div className="row wrap">
           <button className="btn ghost" onClick={download}>Descargar</button>
           <button className="btn ghost" onClick={() => fileRef.current?.click()}>Importar</button>
           <button className="btn ghost" onClick={async () => { try { await navigator.clipboard.writeText(exportProgress()); setCopied(true); } catch { /* sin portapapeles */ } }}>{copied ? 'Copiado ✓' : 'Copiar'}</button>
           <button className="btn ghost danger" onClick={() => { if (confirmReset) { resetProgress(); setConfirmReset(false); } else setConfirmReset(true); }}>
-            {confirmReset ? '¿Seguro? Pulsa otra vez' : 'Borrar todo'}
+            {confirmReset ? '¿Seguro? Pulsa otra vez' : 'Borrar progreso'}
           </button>
           <input
             ref={fileRef}

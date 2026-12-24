@@ -5,6 +5,8 @@ import { LessonPage } from './pages/LessonPage';
 import { MetronomePage } from './pages/MetronomePage';
 import { PathPage } from './pages/PathPage';
 import { ProgressPage } from './pages/ProgressPage';
+import { SongPage } from './pages/SongPage';
+import { SongsPage } from './pages/SongsPage';
 
 const useHash = () => {
   const [hash, setHash] = useState(() => location.hash.slice(1) || 'inicio');
@@ -24,6 +26,7 @@ const TABS = [
   { href: 'ruta', label: 'Ruta', icon: '🧭' },
   { href: 'metronomo', label: 'Metrónomo', icon: '⏱️' },
   { href: 'jam', label: 'Jam', icon: '🎸' },
+  { href: 'canciones', label: 'Canciones', icon: '🎵' },
   { href: 'progreso', label: 'Progreso', icon: '📈' },
 ];
 
@@ -34,9 +37,11 @@ export default function App() {
   else if (route === 'ruta') page = <PathPage />;
   else if (route === 'metronomo') page = <MetronomePage />;
   else if (route === 'jam') page = <JamPage />;
+  else if (route.startsWith('cancion-')) page = <SongPage key={route} id={route.slice('cancion-'.length)} />;
+  else if (route === 'canciones' || route === 'canciones-error') page = <SongsPage key={route} shareFailed={route === 'canciones-error'} />;
   else if (route === 'progreso') page = <ProgressPage />;
   else page = <HomePage />;
-  const active = route.startsWith('leccion-') ? 'ruta' : route;
+  const active = route.startsWith('leccion-') ? 'ruta' : route.startsWith('cancion') ? 'canciones' : route;
 
   return (
     <>

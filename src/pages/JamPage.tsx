@@ -79,9 +79,8 @@ export function JamPage() {
       <div className="card">
         <h3>¿Y las canciones reales?</h3>
         <p className="small">
-          La app no incluye canciones con derechos de autor. Para tocar temas reales, busca versiones "drumless" (sin batería) que puedas
-          comprar o descargar legalmente, o usa las tuyas propias. Con lo que aprendes aquí (groove, crash en cada sección y fills) podrás
-          seguir la estructura de cualquier canción de rock o pop.
+          Guarda versiones sin batería ("drumless") de YouTube en <a href="#canciones">Canciones</a> y toca encima. Con lo que aprendes aquí
+          (groove, crash en cada sección y fills) podrás seguir la estructura de cualquier canción de rock o pop.
         </p>
       </div>
     </div>
