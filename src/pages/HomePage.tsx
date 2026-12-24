@@ -12,7 +12,7 @@ export function HomePage() {
     <div className="page home">
       <header className="hero">
         <div className="logo" aria-hidden>🥁</div>
-        <h1>Batería desde cero</h1>
+        <h1>BaterIA</h1>
         <p>Aprende con método, practica con banda y llega a tocar con un guitarrista.</p>
       </header>
 
