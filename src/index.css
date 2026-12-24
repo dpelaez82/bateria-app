@@ -168,27 +168,3 @@ input[type='range'] { accent-color: var(--accent); }
 .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.5rem 0 0.45rem; color: var(--muted); font-size: 0.7rem; }
 .tabbar a span { font-size: 1.25rem; }
 .tabbar a.active { color: var(--accent); }
-
-/* Dibujos de postura y técnica */
-.fig { margin: 1rem 0; padding: 0.8rem; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; }
-.fig figcaption { font-weight: 700; margin-bottom: 0.5rem; }
-.fig svg { display: block; width: 100%; max-width: 460px; margin: 0 auto; background: #12151b; border-radius: 10px; }
-.fig .seg { background: var(--panel); }
-.fig > .btn { margin-top: 0.6rem; }
-.fig-hint { margin: 0.4rem 0; }
-.fig-info { margin-top: 0.7rem; min-height: 6.5rem; }
-.fig-info p { margin: 0.3rem 0 0; font-size: 0.92rem; }
-.fig-info .pill { background: var(--panel); }
-.fig-notes { list-style: none; counter-reset: n; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.45rem; font-size: 0.92rem; line-height: 1.4; }
-.fig-notes li { counter-increment: n; display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.5rem; }
-.fig-notes li::before { content: counter(n); width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--good); color: #0f1115; font-weight: 800; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
-.fig-notes.bad li::before { background: var(--bad); }
-.fig-notes.plain li::before { content: '•'; background: none; color: var(--accent2); }
-.fig-notes .now { color: var(--accent2); }
-.note.demo { display: inline-block; width: 0.9rem; height: 0.9rem; vertical-align: -0.1rem; }
-.kitmap { display: block; width: 100%; max-width: 400px; margin: 0 auto; background: #12151b; border-radius: 10px; }
-.kitmap [role='button']:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
-.kit-label { font-size: 12.5px; font-weight: 700; fill: #fff; stroke: #0f1115; stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
-.kit-open { font-size: 13px; font-weight: 800; fill: var(--accent2); stroke: #0f1115; stroke-width: 3px; paint-order: stroke; }
-.kit-details { margin: 0.6rem 0; }
-.kit-details summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.5rem; }

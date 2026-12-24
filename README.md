@@ -24,8 +24,8 @@ npm run build    # genera dist/
 `dist/` se puede publicar tal cual en GitHub Pages o cualquier hosting estático (usa rutas relativas).
 
 ## Estructura
+- `src/components/figures/` dibujos de postura y técnica
 - `src/music/` motor de audio (scheduler), batería y banda sintetizadas, estilos y formas de canción
 - `src/data/lessons.ts` contenido de niveles, lecciones y ejercicios
 - `src/store/progress.ts` progreso en localStorage
-- `src/components/figures/` dibujos de postura y técnica
 - `src/pages/` pantallas

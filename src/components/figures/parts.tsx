@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import './figures.css';
 import type { Pt } from './motion';
 
 export const C = {
