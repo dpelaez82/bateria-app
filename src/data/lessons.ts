@@ -14,6 +14,9 @@ export interface Exercise {
   song?: boolean;
 }
 
+/** Dibujos de postura y técnica (ver components/figures). */
+export type FigureId = 'postura' | 'kit' | 'agarre' | 'angulo' | 'golpe' | 'cruce' | 'bombo' | 'charles';
+
 export interface Lesson {
   id: string;
   level: number;
@@ -21,6 +24,8 @@ export interface Lesson {
   goal: string;
   minutes: number;
   body: string[];
+  /** Dibujos que van detrás de cada párrafo de `body`, por su índice. */
+  figures?: Record<number, FigureId[]>;
   tips: string[];
   exercises: Exercise[];
 }
@@ -61,6 +66,7 @@ export const LESSONS: Lesson[] = [
       'Conecta el móvil a tu batería electrónica: casi todos los módulos tienen una entrada AUX o MIX IN. Así oirás en tus auriculares la app (metrónomo y banda) mezclada con tu batería. Si no la tiene, usa un altavoz bluetooth para la app.',
       'Elige en el módulo un kit "acústico" o "rock" sencillo. Los kits con mucho efecto esconden los fallos.',
     ],
+    figures: { 0: ['postura', 'kit'], 1: ['agarre', 'angulo', 'golpe'] },
     tips: [
       'Golpea desde la muñeca, no desde el hombro. El brazo acompaña.',
       'Si notas tensión en el antebrazo, para, sacude las manos y vuelve más lento.',
@@ -138,6 +144,7 @@ export const LESSONS: Lesson[] = [
       'El objetivo no es la velocidad, sino que cada golpe suene igual: misma altura de baqueta, mismo volumen. Mira tus manos: deberían parecer un espejo.',
       'Las semicorcheas son 4 golpes por pulso: cuenta "1 e y a 2 e y a…".',
     ],
+    figures: { 1: ['angulo'] },
     tips: [
       'Practica también empezando con la izquierda (L R L R): tu mano débil necesita más trabajo.',
       'Altura baja de baqueta = más control a velocidad alta.',
@@ -179,6 +186,7 @@ export const LESSONS: Lesson[] = [
       'El golpe doble consiste en dar dos golpes seguidos con la misma mano: R R L L. Al principio son dos golpes de muñeca; con el tiempo, el segundo sale del rebote.',
       'El paradiddle mezcla simples y dobles: R L R R  L R L L. Es muy útil porque hace que la mano que empieza cambie cada vez, y es la base de muchos grooves y fills.',
     ],
+    figures: { 0: ['golpe'] },
     tips: [
       'El segundo golpe del doble suele salir más débil. Concéntrate en igualarlo.',
       'Di la palabra en voz alta: "pa-ra-di-ddle".',
@@ -220,6 +228,7 @@ export const LESSONS: Lesson[] = [
       'Bombo: apoya el pie entero en el pedal y golpea con el talón levantado (técnica "heel up"), usando el peso de la pierna. Deja que el mazo vuelva solo, sin "enterrarlo" en el parche (salvo que quieras ese sonido).',
       'Pie izquierdo: en la batería electrónica el pedal del charles decide si suena abierto o cerrado. Mantenlo pisado para el sonido cerrado. Pisar y levantar en un pulso produce el "chick" del pie.',
     ],
+    figures: { 0: ['bombo'], 1: ['charles'] },
     tips: [
       'Si el pie se cansa rápido, sube un poco el asiento.',
       'El bombo de muchas baterías electrónicas es muy sensible: ajusta la sensibilidad en el módulo si suena flojo o doble.',
@@ -261,6 +270,7 @@ export const LESSONS: Lesson[] = [
       'El "backbeat" es el corazón del rock y el pop: bombo en los pulsos 1 y 3, caja en 2 y 4. Si lo tocas con firmeza, ya suenas como un batería.',
       'Después añadimos el charles en negras: las tres partes del cuerpo trabajando juntas. Es el momento de tocar con la banda virtual: escucha el bajo, que suele ir con tu bombo.',
     ],
+    figures: { 1: ['cruce'] },
     tips: [
       'Primero escucha 2 compases sin tocar. Luego entra.',
       'Si te pierdes, no pares: deja de tocar y vuelve a entrar en el "1" siguiente. Eso es lo que hacen en una banda.',
@@ -298,6 +308,7 @@ export const LESSONS: Lesson[] = [
       'Charles en corcheas con la derecha, caja en 2 y 4 con la izquierda, bombo en 1 y 3. Fíjate en que la mano derecha y la izquierda coinciden en el 2 y el 4: la derecha NO se para cuando suena la caja.',
       'Muchas canciones empiezan cada sección con un golpe de crash en el "1". En el segundo ejercicio cambiarás el charles por el crash en el primer pulso de cada 4 compases.',
     ],
+    figures: { 0: ['cruce'] },
     tips: [
       'Si te cuesta, toca primero solo charles y bombo; luego añade la caja.',
       'La caja en 2 y 4 manda: tócala con seguridad, un poco más fuerte que el resto.',
@@ -374,6 +385,7 @@ export const LESSONS: Lesson[] = [
       'En la rejilla, "o" significa charles abierto: golpeas el charles con el pie levantado y lo cierras pisando justo en el siguiente golpe.',
       'Abrir en la "y" del 4 es un recurso clásico para empujar hacia el siguiente compás. Abrir en todas las "y" es el famoso ritmo disco.',
     ],
+    figures: { 0: ['charles'] },
     tips: ['El cierre del pie debe coincidir con el siguiente golpe de mano. Practícalo lento.', 'En la batería electrónica, revisa que el pedal del charles esté bien calibrado en el módulo.'],
     exercises: [
       {

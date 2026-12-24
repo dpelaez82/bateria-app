@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BeatLights, BpmControl, Mixer, Toggle } from '../components/Controls';
 import { DrumGrid } from '../components/DrumGrid';
+import { ExerciseKit } from '../components/figures/Kit';
 import { SongBanner } from '../components/SongBanner';
 import type { Exercise } from '../data/lessons';
 import { STYLES } from '../music/styles';
@@ -84,6 +85,10 @@ export function ExercisePlayer({ ex, lessonTitle }: { ex: Exercise; lessonTitle:
       {barIdx > 0 && <p className="muted small">Compás {barIdx} de {ex.bars.length}</p>}
 
       <DrumGrid bar={bar} steps={ex.steps} current={tick && !tick.countIn ? tick.step : -1} />
+      <details className="kit-details" open>
+        <summary>Dónde se toca</summary>
+        <ExerciseKit bar={bar} steps={ex.steps} current={tick && !tick.countIn ? tick.step : -1} />
+      </details>
       {player.playing && <BeatLights step={tick?.step ?? -1} steps={ex.steps} countIn={tick?.countIn} />}
 
       <BpmControl bpm={shownBpm} onChange={changeBpm} />

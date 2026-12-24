@@ -5,6 +5,7 @@ import { LessonPage } from './pages/LessonPage';
 import { MetronomePage } from './pages/MetronomePage';
 import { PathPage } from './pages/PathPage';
 import { ProgressPage } from './pages/ProgressPage';
+import { TechniquePage } from './pages/TechniquePage';
 
 const useHash = () => {
   const [hash, setHash] = useState(() => location.hash.slice(1) || 'inicio');
@@ -32,11 +33,12 @@ export default function App() {
   let page;
   if (route.startsWith('leccion-')) page = <LessonPage key={route} id={route.slice('leccion-'.length)} />;
   else if (route === 'ruta') page = <PathPage />;
+  else if (route === 'tecnica') page = <TechniquePage />;
   else if (route === 'metronomo') page = <MetronomePage />;
   else if (route === 'jam') page = <JamPage />;
   else if (route === 'progreso') page = <ProgressPage />;
   else page = <HomePage />;
-  const active = route.startsWith('leccion-') ? 'ruta' : route;
+  const active = route.startsWith('leccion-') || route === 'tecnica' ? 'ruta' : route;
 
   return (
     <>

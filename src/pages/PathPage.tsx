@@ -7,6 +7,11 @@ export function PathPage() {
     <div className="page">
       <h1>Tu ruta</h1>
       <p className="muted">Cinco niveles, de no haber tocado nunca a tocar canciones con un guitarrista. Avanza en orden: cada lección usa lo que aprendiste en la anterior.</p>
+      <a className="card" href="#tecnica">
+        <strong>🪑 Postura y técnica</strong>
+        <br />
+        <span className="small muted">Dibujos para colocar bien el cuerpo, las baquetas, los pedales y la batería.</span>
+      </a>
       {LEVELS.map((lv) => {
         const lessons = LESSONS.filter((l) => l.level === lv.n);
         const done = lessons.filter((l) => progress.completed.includes(l.id)).length;
