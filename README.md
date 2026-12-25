@@ -14,6 +14,7 @@ metrónomo con entrenador de tempo y backing tracks generados en el propio móvi
 - **Canciones**: lista de enlaces de YouTube (versiones drumless) con velocidad ajustable; en Android se añaden desde Compartir. Necesita internet.
 - **Metrónomo**: subdivisiones, acento, tap tempo, pulso interno (2 compases sí / 2 no) y subida automática.
 - **Progreso**: racha, minutos por día, mejor tempo por ejercicio, copia de seguridad en JSON.
+- **Pantalla siempre encendida** mientras la app está a la vista (Screen Wake Lock); al salir, el móvil se apaga como siempre.
 - El resto funciona sin conexión. Todo el audio se sintetiza con Web Audio: sin muestras ni canciones con derechos.
 
 ## Desarrollo
