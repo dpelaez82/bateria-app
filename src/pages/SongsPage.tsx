@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { thumbUrl } from '../music/youtube';
-import { addSong, useSongs } from '../store/songs';
+import { addSong, removeSong, restoreSong, useSongs, type Song } from '../store/songs';
 
 const NO_LINK = 'No encuentro un enlace a un vídeo de YouTube. En YouTube pulsa Compartir → Copiar enlace y vuelve aquí.';
 const SEARCH = `https://www.youtube.com/results?search_query=${encodeURIComponent('drumless backing track')}`;
@@ -9,6 +9,9 @@ export function SongsPage({ shareFailed = false }: { shareFailed?: boolean }) {
   const songs = useSongs();
   const [text, setText] = useState('');
   const [msg, setMsg] = useState(shareFailed ? NO_LINK : '');
+
+  const [editing, setEditing] = useState(false);
+  const [removed, setRemoved] = useState<{ song: Song; index: number } | null>(null);
 
   const add = (value: string) => {
     const id = addSong(value);
@@ -46,15 +49,41 @@ export function SongsPage({ shareFailed = false }: { shareFailed?: boolean }) {
         <a className="small" href={SEARCH} target="_blank" rel="noreferrer">Buscar versiones drumless en YouTube ↗</a>
       </div>
 
-      <h2>Tu lista</h2>
+      <div className="row between">
+        <h2 className="list-title">Tu lista</h2>
+        {songs.length > 0 && (
+          <button className="btn ghost small" aria-pressed={editing} onClick={() => setEditing(!editing)}>
+            {editing ? 'Listo' : 'Editar'}
+          </button>
+        )}
+      </div>
+      {removed && (
+        <div className="notice row between" role="status">
+          <span>Canción borrada: {removed.song.title || 'sin nombre'}</span>
+          <button className="btn ghost small" onClick={() => { restoreSong(removed.song, removed.index); setRemoved(null); }}>Deshacer</button>
+        </div>
+      )}
       {songs.length === 0 && <p className="muted small">Todavía no has guardado ninguna canción.</p>}
       <ul className="song-list">
-        {songs.map((s) => (
+        {songs.map((s, index) => (
           <li key={s.id}>
             <a href={`#cancion-${s.id}`}>
               <img src={thumbUrl(s.id)} alt="" loading="lazy" />
               <span>{s.title || 'Canción sin nombre'}</span>
             </a>
+            {editing && (
+              <button
+                className="btn ghost small danger"
+                aria-label={`Borrar ${s.title || 'canción sin nombre'}`}
+                onClick={() => {
+                  removeSong(s.id);
+                  setRemoved({ song: s, index });
+                  if (songs.length === 1) setEditing(false);
+                }}
+              >
+                Borrar
+              </button>
+            )}
           </li>
         ))}
       </ul>
