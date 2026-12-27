@@ -68,6 +68,11 @@ export function removeSong(id: string) {
   set(state.filter((s) => s.id !== id));
 }
 
+/** Devuelve a su sitio una canción recién borrada. */
+export function restoreSong(song: Song, index: number) {
+  if (!state.some((s) => s.id === song.id)) set(state.toSpliced(index, 0, song));
+}
+
 /** Añade las canciones de una copia de seguridad sin borrar las que ya hay. */
 export function mergeSongs(list: unknown) {
   set(clean([...state, ...clean(list)]));
